@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Live Weather-App</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <div class="searchBar">
+        <div class="searchBarParentDiv">
+            <input type="text" class="inputfield" placeholder="Search City">
+            <img src="./imgs/search.png" width="35px" class="searchicon" onclick="fetchData()">
+        </div>
+    </div>
+
+    <div class="mainContentParentDiv d-flex">
+        <div class="leftDiv">
+            <div class="currentTemDiv leftChild p-3 d-flex flex-column gap-2 ">
+                <h6 class="m-0" id="cityName">City Name</h6>
+                <h5 class="m-0"><span id="cityTem">0</span> &deg;C</h5>
+                <h6 class="m-0" id="skydeg">Sky Description</h6>
+                <hr class="line">
+                <div class="d-flex gap-2">
+                    <img src="./imgs/calendar.png" alt="cal-img" width="25px">
+                    <h6 class="m-0" id="date">Date</h6>
+                </div>
+                <div class="d-flex gap-2">
+                    <img src="./imgs/alarm-clock.png" alt="cal-img" width="25px">
+                    <h6 class="m-0" id="time">Time</h6>
+
+                </div>
+            </div>
+
+            <div class="nextFiveDays leftChild p-3 d-flex flex-column gap-1">
+                <h6 class="m-0" id="comin5daysTitle">Coming 5 Days</h6>
+                <div id="forecastContainer" class="d-flex flex-column gap-2">
+                    <!-- <div class="foreCastRow d-flex align-items-center  justify-content-between">
+                        <div class="d-flex gap-1 align-items-center">
+                            <img src="./imgs/clouds.png" alt="cloud-img" width="25px">
+                            <h6 class="m-0">7 &deg;C</h6>
+                        </div>
+                        <h6 class="m-0">Saturday</h6>
+                        <h6 class="m-0">08-01-2026</h6>
+                    </div> -->
+
+
+                </div>
+
+            </div>
+        </div>
+
+        <div class="rightDiv">
+            <div class="rightRow rowOne d-flex gap-1">
+                <div class="extraMetric d-flex gap-2">
+                    <img src="./imgs/flood.png" alt="wave-pressure" width="35px">
+                    <div>
+                        <h6 class="m-0">Humidity</h6>
+                        <h6 class="m-0" id="humidity">-</h6>
+                    </div>
+                </div>
+                <div class="extraMetric d-flex gap-2">
+                    <img src="./imgs/image.png" alt="wave-pressure" width="35px">
+                    <div>
+                        <h6 class="m-0">Pressure</h6>
+                        <h6 class="m-0" id="pressure">-</h6>
+                    </div>
+                </div>
+                <div class="extraMetric d-flex gap-2">
+                    <img src="./imgs/hot.png" alt="wave-pressure" width="35px">
+                    <div>
+                        <h6 class="m-0">Feels like</h6>
+                        <h6 class="m-0" id="feelsLike">-</h6>
+                    </div>
+                </div>
+                <div class="extraMetric d-flex gap-2">
+                    <img src="./imgs/eye.png" alt="wave-pressure" width="35px">
+                    <div>
+                        <h6 class="m-0">visiblity</h6>
+                        <h6 class="m-0" id="visiblity">-</h6>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rightRow rowTwo d-flex justify-content-between align-items-center ">
+                <div class="AOI rowTwoDiv p-3 d-flex flex-column gap-2">
+                    <h5>Air Quality Index (AQI)</h5>
+                    <div class="d-flex align-items-center justify-content-between  gap-3 ">
+                        <img src="./imgs/wind.png" alt="air-img" width="35px">
+                        <div class="text-center">
+                            <h6 id="co">CO</h6>
+                            <h6 id="coValue">-</h6>
+                        </div>
+                        <div class="text-center">
+                            <h6 id="so2">SO2</h6>
+                            <h6 id="so2Value">-</h6>
+                        </div>
+                        <div class="text-center">
+                            <h6 id="o3">O3</h6>
+                            <h6 id="o3Value">-</h6>
+                        </div>
+                        <div class="text-center">
+                            <h6 id="no2">NO2</h6>
+                            <h6 id="no2Value">-</h6>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sunRise  rowTwoDiv p-3 gap-2 ">
+                    <h5>Sunrise & Sunset</h5>
+                    <div class="d-flex justify-content-between ">
+                        <div class="sunriseDiv d-flex gap-2 align-items-center">
+                            <img src="./imgs/sunrise.png" alt="sunrise-img" width="50px">
+                            <div class="d-flex flex-column ">
+                                <h6 class="m-0">Sunrise</h6>
+                                <h5 class="m-0" id="sunrisetime">00:00:00 AM</h5>
+                            </div>
+                        </div>
+                        <div class="sunsetDiv d-flex gap-2 align-items-center">
+                            <img src="./imgs/moon.png" alt="sunrise-img" width="45px">
+                            <div class="d-flex flex-column ">
+                                <h6 class="m-0">Sunset</h6>
+                                <h5 class="m-0" id="sunsettime">00:00:00 PM</h5>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <div class="rightRow rowThree  ">
+                <h5>Today</h5>
+                <div class="  d-flex justify-content-between todayTemParentDiv" id="todayTempContainer">
+
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
+        integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
+        crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.js"
+        integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+
+
+    <script src="./script.js"></script>
+
+
+
+
+
+
+
+
+
+
+</body>
+
+</html>

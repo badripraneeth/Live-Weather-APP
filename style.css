@@ -1,0 +1,235 @@
+body {
+    background: url(./imgs/Weather-Backgrounds-HD.jpg);
+    background-position: bottom;
+    background-size: cover;
+    background-attachment: fixed;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    color: white;
+}
+
+
+.searchBar {
+    height: 10vh;
+    /* background: black; */
+    /* opacity: 50%; */
+    /* backdrop-filter: blur(3px); */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.searchBarParentDiv {
+    width: 50%;
+    height: fit-content;
+    position: relative;
+
+}
+
+.inputfield {
+    width: 100%;
+    border-radius: 25px;
+    background: beige;
+    padding: 10px;
+    border: none;
+    outline: none;
+}
+
+.searchicon {
+    position: absolute;
+    right: 5px;
+    top: 5px;
+
+}
+
+.searchicon:hover {
+    cursor: pointer;
+}
+
+.mainContentParentDiv {
+    height: 90vh;
+
+    flex-direction: row;
+
+}
+.line{
+    width: 100%;
+    height: 3px;
+    background-color: white;
+    margin: 10px 0;
+}
+.leftDiv {
+    /* border:  1px solid red; */
+    width: 30%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.leftChild {
+    background: rgba(212, 212, 212, 0.4);
+    width: 75%;
+    height: 45%;
+    margin: auto;
+    border-radius: 15px;
+    backdrop-filter: blur(5px);
+}
+
+.currentTemDiv h6 {
+    font-size: large;
+}
+
+#cityName {
+    font-size: xx-large;
+
+}
+
+#cityTem {
+    font-size: x-large;
+
+}
+
+#comin5daysTitle {
+    font-size: x-large;
+}
+
+.rightDiv {
+    /* border:  2px solid blue; */
+    width: 66%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin-left: 10px;
+}
+
+.rightRow {
+    height: 27vh;
+    /* border: 2px solid red; */
+    width: 100%;
+    justify-content: space-around;
+    align-items: center;
+
+}
+
+.extraMetric {
+    background: rgba(212, 212, 212, 0.4);
+    backdrop-filter: blur(25px);
+    padding: 5% 2%;
+    width: 23%;
+    border-radius: 15px;
+    align-items: center;
+}
+
+.rowTwoDiv {
+    background: rgba(212, 212, 212, 0.4);
+    backdrop-filter: blur(5px);
+    width: 40%;
+    height: 85%;
+    border-radius: 15px;
+
+}
+
+.todayTemp {
+    background: rgba(212, 212, 212, 0.4);
+    backdrop-filter: blur(5px);
+    width: fit-content;
+    /* height: ; */
+    padding: 10px;
+    border-radius: 15px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: 1px solid white;
+
+}
+
+
+
+
+
+@media only screen and (max-width:767px) {
+    .rightDiv {
+        width: 100%;
+    }
+
+    .leftDiv {
+        /* border:  1px solid red; */
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 50px;
+        margin-bottom: 20px;
+    }
+
+    .mainContentParentDiv {
+        height: 100vh;
+
+        flex-direction: column;
+
+    }
+
+    .searchBar {
+        width: 100%;
+    }
+
+    .searchBarParentDiv {
+        width: 80%;
+        height: fit-content;
+        position: relative;
+
+    }
+
+    .extraMetric {
+        width: 50%;
+    }
+
+    .rightRow {
+        flex-direction: column;
+        height: fit-content;
+        gap: 10px;
+    }
+
+    .rowOne {
+        /* display: flex; */
+        /* flex-direction: column; */
+        flex-wrap: wrap;
+        width: 100%;
+        margin: auto;
+    }
+
+    .rowTwo {
+        flex-direction: column;
+
+        gap: 10px;
+    }
+
+    .rowTwoDiv {
+        background: rgba(212, 212, 212, 0.4);
+        backdrop-filter: blur(5px);
+        width: 75%;
+        height: 95%;
+        border-radius: 15px;
+        margin-top: 15px;
+
+
+    }
+    .rowThree{
+      width: 85%;
+        margin: auto;
+    }
+
+
+    .todayTemParentDiv {
+        width: 100%;
+        flex-wrap: wrap;
+        margin: auto;
+        gap: 20px;
+    }
+
+
+
+}
